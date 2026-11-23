@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-23",
+  "runtime": "Python3.8 TensorFlow2.8.0 CPU",
+  "command": "CUDA_VISIBLE_DEVICES=-1 PYTHONPATH=src python -m unittest discover -s tests -p 'test*.py'",
+  "tests_run": 12,
+  "status": "OK",
+  "new_checks": [
+    "future-behavior causality",
+    "unequal feature dimensions",
+    "finite nonzero state projection gradients",
+    "residual-scale fallback"
+  ]
+}

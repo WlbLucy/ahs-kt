@@ -1,0 +1,53 @@
+{
+  "project_name": "ahs-kt",
+  "task_name": "junyi_p3_behavior64_hidden128_s2024",
+  "seed": 2024,
+  "dataset": {
+    "mode": "real_npz",
+    "train_path": "data/junyi/junyi_full_train_ahskt.npz",
+    "valid_path": "data/junyi/junyi_full_valid_ahskt.npz",
+    "test_path": "data/junyi/junyi_full_valid_ahskt.npz"
+  },
+  "model": {
+    "num_questions": 722,
+    "num_concepts": 40,
+    "num_question_difficulty": 10,
+    "num_concept_difficulty": 10,
+    "num_behavior_clusters": 5,
+    "sequence_length": 100,
+    "embedding_dim": 64,
+    "difficulty_dim": 32,
+    "behavior_dim": 64,
+    "hidden_dim": 128,
+    "dropout": 0.1,
+    "use_behavior_cluster": true,
+    "use_difficulty_features": true,
+    "use_behavior_features": true,
+    "use_target_interaction": true,
+    "fusion_mode": "late_residual",
+    "behavior_condition_on_difficulty": true,
+    "aux_residual_scale": 0.1,
+    "difficulty_mode": "embedding",
+    "difficulty_bias_scale": 0.1,
+    "difficulty_feature_source": "question_concept",
+    "question_global_easiness": 0.8292355712702696,
+    "concept_global_easiness": 0.8292355712702696,
+    "behavior_state_fusion": "add",
+    "behavior_state_scale": 0.1,
+    "behavior_residual_scale": 0.1
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "patience": 10
+  },
+  "demo": {
+    "train_size": 0,
+    "valid_size": 0,
+    "test_size": 0
+  },
+  "outputs": {
+    "root_dir": "outputs/junyi_p3_behavior64_hidden128_s2024"
+  }
+}

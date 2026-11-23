@@ -1,0 +1,116 @@
+[
+  {
+    "run": "junyi_p3_lr0015_s2024",
+    "seed": 2024,
+    "best_epoch": 15,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.35049736499786377,
+      "auc": 0.7822878555956001,
+      "acc": 0.8630104463437797,
+      "rmse": 0.32520556449890137
+    },
+    "test_metrics": {
+      "loss": 0.373551607131958,
+      "auc": 0.7947056361183229,
+      "acc": 0.8483639553467357,
+      "rmse": 0.33864834904670715
+    },
+    "checkpoint": "outputs/junyi_p3_lr0015_s2024/checkpoints/ckpt-24"
+  },
+  {
+    "run": "junyi_p3_lr0015_s2025",
+    "seed": 2025,
+    "best_epoch": 16,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.3503996431827545,
+      "auc": 0.7817031039963279,
+      "acc": 0.8631143162393162,
+      "rmse": 0.3249252438545227
+    },
+    "test_metrics": {
+      "loss": 0.3748985528945923,
+      "auc": 0.7922016666804785,
+      "acc": 0.8481837080474411,
+      "rmse": 0.33911842107772827
+    },
+    "checkpoint": "outputs/junyi_p3_lr0015_s2025/checkpoints/ckpt-28"
+  },
+  {
+    "run": "junyi_p3_lr0015_s2026",
+    "seed": 2026,
+    "best_epoch": 13,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.35071492195129395,
+      "auc": 0.7812375962882958,
+      "acc": 0.863767212725546,
+      "rmse": 0.3248659372329712
+    },
+    "test_metrics": {
+      "loss": 0.3739680349826813,
+      "auc": 0.7941279075503276,
+      "acc": 0.8485321861594107,
+      "rmse": 0.33858099579811096
+    },
+    "checkpoint": "outputs/junyi_p3_lr0015_s2026/checkpoints/ckpt-24"
+  },
+  {
+    "run": "junyi_state_add_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.35076701641082764,
+      "auc": 0.7818769297381964,
+      "acc": 0.8626543209876543,
+      "rmse": 0.32538625597953796
+    },
+    "test_metrics": {
+      "loss": 0.37359440326690674,
+      "auc": 0.794197213629255,
+      "acc": 0.8487124334587054,
+      "rmse": 0.33855119347572327
+    },
+    "checkpoint": "outputs/junyi_state_add_s2024/checkpoints/ckpt-32"
+  },
+  {
+    "run": "junyi_state_add_s2025",
+    "seed": 2025,
+    "best_epoch": 24,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.35163140296936035,
+      "auc": 0.7810375190927588,
+      "acc": 0.8634704415954416,
+      "rmse": 0.3251989483833313
+    },
+    "test_metrics": {
+      "loss": 0.37625744938850403,
+      "auc": 0.792910338849012,
+      "acc": 0.84855621913265,
+      "rmse": 0.3394221067428589
+    },
+    "checkpoint": "outputs/junyi_state_add_s2025/checkpoints/ckpt-40"
+  },
+  {
+    "run": "junyi_state_add_s2026",
+    "seed": 2026,
+    "best_epoch": 24,
+    "positions": 83219,
+    "validation_metrics": {
+      "loss": 0.35146766901016235,
+      "auc": 0.7809683360536975,
+      "acc": 0.8634110873694207,
+      "rmse": 0.3252038061618805
+    },
+    "test_metrics": {
+      "loss": 0.37432315945625305,
+      "auc": 0.793902828043183,
+      "acc": 0.8484721037263125,
+      "rmse": 0.3387286961078644
+    },
+    "checkpoint": "outputs/junyi_state_add_s2026/checkpoints/ckpt-39"
+  }
+]

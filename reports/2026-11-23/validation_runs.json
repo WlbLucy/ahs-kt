@@ -1,0 +1,302 @@
+[
+  {
+    "run": "as09_transfer_control_s2024",
+    "seed": 2024,
+    "best_epoch": 2,
+    "validation_metrics": {
+      "loss": 0.527471661567688,
+      "auc": 0.7842526118551684,
+      "acc": 0.7371992188792904,
+      "rmse": 0.4197080731391907
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_control_s2024",
+    "seed": 2024,
+    "best_epoch": 27,
+    "validation_metrics": {
+      "loss": 0.35204944014549255,
+      "auc": 0.7798049264859824,
+      "acc": 0.8626691595441596,
+      "rmse": 0.3258708715438843
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_drop010_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.3505975306034088,
+      "auc": 0.7821201396796907,
+      "acc": 0.862832383665717,
+      "rmse": 0.32530292868614197
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_drop010_s2025",
+    "seed": 2025,
+    "best_epoch": 24,
+    "validation_metrics": {
+      "loss": 0.351834237575531,
+      "auc": 0.7811729487380641,
+      "acc": 0.8634556030389364,
+      "rmse": 0.32519790530204773
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_drop010_s2026",
+    "seed": 2026,
+    "best_epoch": 24,
+    "validation_metrics": {
+      "loss": 0.35161635279655457,
+      "auc": 0.7810856245960605,
+      "acc": 0.8635149572649573,
+      "rmse": 0.32519423961639404
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_hidden128_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.35061025619506836,
+      "auc": 0.7815896272761875,
+      "acc": 0.863767212725546,
+      "rmse": 0.32507002353668213
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_lr0005_s2024",
+    "seed": 2024,
+    "best_epoch": 39,
+    "validation_metrics": {
+      "loss": 0.3513525128364563,
+      "auc": 0.78110927545277,
+      "acc": 0.8630549620132953,
+      "rmse": 0.32560884952545166
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_state003_s2024",
+    "seed": 2024,
+    "best_epoch": 25,
+    "validation_metrics": {
+      "loss": 0.3511528968811035,
+      "auc": 0.7814945661238275,
+      "acc": 0.8628620607787274,
+      "rmse": 0.32551175355911255
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_state030_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.35129767656326294,
+      "auc": 0.7813405845306977,
+      "acc": 0.8628917378917379,
+      "rmse": 0.3256159722805023
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p2_state050_s2024",
+    "seed": 2024,
+    "best_epoch": 15,
+    "validation_metrics": {
+      "loss": 0.3513808846473694,
+      "auc": 0.780912433021395,
+      "acc": 0.8621794871794872,
+      "rmse": 0.3256458044052124
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_behavior64_hidden128_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.35051050782203674,
+      "auc": 0.7816395790243313,
+      "acc": 0.8643162393162394,
+      "rmse": 0.3248589336872101
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_behavior64_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.3510141670703888,
+      "auc": 0.7815220560787682,
+      "acc": 0.8634704415954416,
+      "rmse": 0.3254548907279968
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_drop005_s2024",
+    "seed": 2024,
+    "best_epoch": 20,
+    "validation_metrics": {
+      "loss": 0.3510282337665558,
+      "auc": 0.782070909041028,
+      "acc": 0.8626839981006648,
+      "rmse": 0.32559776306152344
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_hidden128_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.35056009888648987,
+      "auc": 0.781742129998218,
+      "acc": 0.8637226970560304,
+      "rmse": 0.3250390887260437
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_hidden192_s2024",
+    "seed": 2024,
+    "best_epoch": 15,
+    "validation_metrics": {
+      "loss": 0.3503100574016571,
+      "auc": 0.78200524375472,
+      "acc": 0.863500118708452,
+      "rmse": 0.3250049948692322
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_lr0015_s2024",
+    "seed": 2024,
+    "best_epoch": 15,
+    "validation_metrics": {
+      "loss": 0.35049736499786377,
+      "auc": 0.7822878555956001,
+      "acc": 0.8630104463437797,
+      "rmse": 0.32520556449890137
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_lr0015_s2025",
+    "seed": 2025,
+    "best_epoch": 16,
+    "validation_metrics": {
+      "loss": 0.3503996431827545,
+      "auc": 0.7817031039963279,
+      "acc": 0.8631143162393162,
+      "rmse": 0.3249252438545227
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_p3_lr0015_s2026",
+    "seed": 2026,
+    "best_epoch": 13,
+    "validation_metrics": {
+      "loss": 0.35071492195129395,
+      "auc": 0.7812375962882958,
+      "acc": 0.863767212725546,
+      "rmse": 0.3248659372329712
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_scale025_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.351776123046875,
+      "auc": 0.7798803719261769,
+      "acc": 0.8625059354226021,
+      "rmse": 0.32576316595077515
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_scale050_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.3519100844860077,
+      "auc": 0.7798858075232951,
+      "acc": 0.862965930674264,
+      "rmse": 0.3258080780506134
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_state_add_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.35076701641082764,
+      "auc": 0.7818769297381964,
+      "acc": 0.8626543209876543,
+      "rmse": 0.32538625597953796
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_state_add_s2025",
+    "seed": 2025,
+    "best_epoch": 24,
+    "validation_metrics": {
+      "loss": 0.35163140296936035,
+      "auc": 0.7810375190927588,
+      "acc": 0.8634704415954416,
+      "rmse": 0.3251989483833313
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_state_add_s2026",
+    "seed": 2026,
+    "best_epoch": 24,
+    "validation_metrics": {
+      "loss": 0.35146766901016235,
+      "auc": 0.7809683360536975,
+      "acc": 0.8634110873694207,
+      "rmse": 0.3252038061618805
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_state_gate_s2024",
+    "seed": 2024,
+    "best_epoch": 20,
+    "validation_metrics": {
+      "loss": 0.3513866364955902,
+      "auc": 0.7804452819338361,
+      "acc": 0.8627433523266856,
+      "rmse": 0.3255842924118042
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  },
+  {
+    "run": "junyi_state_gate_scale025_s2024",
+    "seed": 2024,
+    "best_epoch": 19,
+    "validation_metrics": {
+      "loss": 0.351463258266449,
+      "auc": 0.7804192887498753,
+      "acc": 0.8633220560303894,
+      "rmse": 0.3256807327270508
+    },
+    "selection_protocol": "validation only; test file never loaded"
+  }
+]

@@ -1,5 +1,7 @@
 # AHS-KT
 
+最新模型开关、可复查实验数据和性能图见 [2026-11-23 实验记录](reports/2026-11-23/README.md)。原始数据与模型权重不随代码提交。
+
 `AHS-KT` 是一个基于 `DIMKT` 与 `LBKT` 思路融合出来的新项目骨架，核心目标是把：
 
 - 难度信息：`question_difficulty`、`concept_difficulty`

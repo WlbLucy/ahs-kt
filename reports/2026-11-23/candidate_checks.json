@@ -1,0 +1,30 @@
+{
+  "control_max_abs_difference": 0.0,
+  "variants": [
+    {
+      "name": "state_add",
+      "causality_max_abs_difference": 0.0,
+      "state_projection_gradient_l1": 3.771613046526909
+    },
+    {
+      "name": "state_gate",
+      "causality_max_abs_difference": 0.0,
+      "state_projection_gradient_l1": 1.330895572900772
+    },
+    {
+      "name": "state_gate_scale025",
+      "causality_max_abs_difference": 0.0,
+      "state_projection_gradient_l1": 1.6371453180909157
+    },
+    {
+      "name": "p3_behavior64",
+      "causality_max_abs_difference": 0.0,
+      "state_projection_gradient_l1": 3.695643275976181
+    },
+    {
+      "name": "p3_behavior64_hidden128",
+      "causality_max_abs_difference": 0.0,
+      "state_projection_gradient_l1": 6.3500305116176605
+    }
+  ]
+}

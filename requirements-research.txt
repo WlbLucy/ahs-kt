@@ -1,0 +1,8 @@
+# Model experiments were run with Python 3.8 and these versions.
+tensorflow==2.8.0
+numpy==1.24.4
+scikit-learn==1.3.2
+pandas==2.0.3
+protobuf==3.20.3
+# Plotting has no TensorFlow dependency and can run in a separate modern environment.
+matplotlib

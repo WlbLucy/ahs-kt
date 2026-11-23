@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 import json
 from pathlib import Path
 
@@ -9,6 +10,14 @@ class DatasetConfig:
     train_path: str
     valid_path: str
     test_path: str
+    # 难度平滑字段（question/concept easiness & confidence）的处理方式：
+    #   auto      - 字段缺失或退化时用训练集统计量补齐（默认）
+    #   recompute - 忽略 npz 中的字段，一律重算
+    #   off       - 保留旧的补零行为
+    easiness_mode: str = "auto"
+    question_alpha: float = 5.0
+    concept_alpha: float = 5.0
+    easiness_tolerance: float = 0.03
 
 
 @dataclass
@@ -38,6 +47,14 @@ class ModelConfig:
     concept_global_easiness: float = 0.5
     use_relative_speed: bool = True
     use_soft_behavior_prototypes: bool = True
+    behavior_attention_mode: str = "feature_attention"
+    behavior_attention_temperature: float = 1.0
+    behavior_attention_use_prior: bool = True
+    # 行为感知遗忘门：用显式遗忘门（门控读取尝试/提示/用时/难度）替换 GRU
+    use_forgetting_gate: bool = False
+    behavior_state_fusion: str = "none"
+    behavior_state_scale: float = 0.1
+    behavior_residual_scale: Optional[float] = None
 
 
 @dataclass
@@ -46,6 +63,7 @@ class TrainingConfig:
     batch_size: int
     learning_rate: float
     patience: int
+    deterministic: bool = True
 
 
 @dataclass

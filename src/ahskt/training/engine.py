@@ -1,4 +1,5 @@
 from pathlib import Path
+import json,time,os
 
 import numpy as np
 import tensorflow as tf
@@ -79,7 +80,10 @@ def fit_and_evaluate(model, train_bundle, valid_bundle, test_bundle, config):
     patience_count = 0
     history = []
 
+    last_manager = tf.train.CheckpointManager(checkpoint, str(config.output_root / "last_checkpoint"), max_to_keep=1)
+    start = time.time()
     for epoch_idx in range(config.training.epochs):
+        epoch_start = time.time()
         train_metrics = train_one_epoch(model, optimizer, train_dataset)
         valid_metrics = evaluate(model, valid_dataset)
 
@@ -98,8 +102,19 @@ def fit_and_evaluate(model, train_bundle, valid_bundle, test_bundle, config):
             manager.save()
         else:
             patience_count += 1
-            if patience_count >= config.training.patience:
-                break
+
+        record = {"epoch": epoch_idx + 1, "epoch_seconds": time.time()-epoch_start,
+                  "elapsed_seconds": time.time()-start, "best_epoch": best_epoch,
+                  "best_valid_auc": float(best_valid_auc), "stale": patience_count,
+                  "valid": valid_metrics}
+        last_path = last_manager.save()
+        record["last_checkpoint"] = last_path
+        tmp = config.output_root / "progress.tmp"
+        tmp.write_text(json.dumps({**record, "history": history}, indent=2))
+        os.replace(tmp, config.output_root / "progress.json")
+        print(json.dumps(record), flush=True)
+        if patience_count >= config.training.patience:
+            break
 
     latest_checkpoint = tf.train.latest_checkpoint(str(checkpoint_dir))
     if latest_checkpoint:

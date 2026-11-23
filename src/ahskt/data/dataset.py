@@ -132,4 +132,9 @@ def load_bundle_from_config(config):
     train_bundle = SequenceBundle.from_npz(config.project_root / config.dataset.train_path)
     valid_bundle = SequenceBundle.from_npz(config.project_root / config.dataset.valid_path)
     test_bundle = SequenceBundle.from_npz(config.project_root / config.dataset.test_path)
+    if str(getattr(config.model, "difficulty_mode", "")) == "smoothed_target_calibration" or \
+            str(getattr(config.dataset, "easiness_mode", "auto")).lower() == "recompute":
+        from .easiness import ensure_easiness_fields
+
+        ensure_easiness_fields(train_bundle, valid_bundle, test_bundle, config)
     return train_bundle, valid_bundle, test_bundle

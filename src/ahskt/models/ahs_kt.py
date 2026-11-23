@@ -1,6 +1,7 @@
 import tensorflow as tf
 
 from .encoders import BehaviorEncoder, DifficultyEncoder
+from .forget import build_forget_encoder
 
 
 class AHSKTModel(tf.keras.Model):
@@ -33,11 +34,30 @@ class AHSKTModel(tf.keras.Model):
         self.behavior_encoder = BehaviorEncoder(model_config)
         self.input_projection = tf.keras.layers.Dense(model_config.hidden_dim, activation="relu")
         self.dropout = tf.keras.layers.Dropout(model_config.dropout)
-        self.sequence_encoder = tf.keras.layers.GRU(
-            model_config.hidden_dim,
-            return_sequences=True,
-            dropout=model_config.dropout,
-        )
+        self.behavior_state_fusion = str(getattr(model_config, "behavior_state_fusion", "none"))
+        if self.behavior_state_fusion not in {"none", "add", "gated"}:
+            raise ValueError("unknown behavior_state_fusion")
+        self.behavior_state_scale = float(getattr(model_config, "behavior_state_scale", 0.1))
+        residual_override = getattr(model_config, "behavior_residual_scale", None)
+        self.behavior_residual_scale = self.aux_residual_scale if residual_override is None else float(residual_override)
+        if self.behavior_state_fusion != "none":
+            self.state_behavior_projection = tf.keras.layers.Dense(model_config.hidden_dim, activation="tanh")
+            if self.behavior_state_fusion == "gated":
+                self.state_behavior_gate = tf.keras.layers.Dense(model_config.hidden_dim, activation="sigmoid")
+
+        # 行为感知遗忘门：开关打开时用带显式遗忘门的循环单元替换 GRU，
+        # 门控额外读取本步行为（尝试/提示/用时）与难度，可单独导出做分析。
+        self.use_forgetting_gate = bool(getattr(model_config, "use_forgetting_gate", False))
+        if self.use_forgetting_gate:
+            self.sequence_encoder = build_forget_encoder(
+                model_config.hidden_dim, behavior_dim=4
+            )
+        else:
+            self.sequence_encoder = tf.keras.layers.GRU(
+                model_config.hidden_dim,
+                return_sequences=True,
+                dropout=model_config.dropout,
+            )
         self.context_projection = tf.keras.layers.Dense(model_config.hidden_dim, activation="tanh")
         self.target_projection = tf.keras.layers.Dense(model_config.hidden_dim, activation="tanh")
         self.output_projection = tf.keras.layers.Dense(1)
@@ -289,9 +309,24 @@ class AHSKTModel(tf.keras.Model):
                 tf.concat([behavior_context, behavior_target, behavior_state], axis=-1),
                 training=training,
             )
-            logits += self.aux_residual_scale * behavior_gate * (behavior_interaction + behavior_calibration)
+            logits += self.behavior_residual_scale * behavior_gate * (behavior_interaction + behavior_calibration)
 
         return tf.squeeze(logits, axis=-1)
+
+    def behavior_attention_weights(self):
+        """返回最近一次前向传播得到的 (batch, seq_len, 3) 行为注意力权重。
+
+        三个通道依次对应 Attempts、Hints、Speed。仅在 eager 模式下调用有效，
+        用于第 4 章「行为权重随题目难度变化」的可解释性分析。
+        """
+        weights = getattr(self.behavior_encoder, "last_attention_weights", None)
+        if weights is None:
+            return None
+        return weights.numpy()
+
+    @staticmethod
+    def behavior_feature_names():
+        return BehaviorEncoder.FEATURE_NAMES
 
     def call(self, batch, training=False):
         question_emb = self.question_embedding(batch["question_ids"], training=training)
@@ -324,14 +359,35 @@ class AHSKTModel(tf.keras.Model):
             )
         else:
             behavior_state = self._zero_state(question_emb, self.model_config.behavior_dim)
-
         fused_inputs = tf.concat([question_emb, concept_emb, response_emb], axis=-1)
         if self.fusion_mode == "early":
             fused_inputs = tf.concat([fused_inputs, difficulty_state, behavior_state], axis=-1)
         hidden_inputs = self.input_projection(fused_inputs, training=training)
+        if self.behavior_state_fusion != "none" and bool(self.model_config.use_behavior_features):
+            behavior_update = self.state_behavior_projection(behavior_state, training=training)
+            if self.behavior_state_fusion == "gated":
+                state_gate = self.state_behavior_gate(
+                    tf.concat([hidden_inputs, behavior_state, difficulty_state], axis=-1), training=training
+                )
+                behavior_update = state_gate * behavior_update
+            hidden_inputs = hidden_inputs + self.behavior_state_scale * behavior_update
         hidden_inputs = self.dropout(hidden_inputs, training=training)
         mask = tf.cast(batch["mask"], tf.bool)
-        sequence_state = self.sequence_encoder(hidden_inputs, mask=mask, training=training)
+        if self.use_forgetting_gate:
+            diff_denom = float(max(1, int(self.model_config.num_question_difficulty) - 1))
+            behavior_vector = tf.stack(
+                [
+                    tf.cast(batch["attempts"], tf.float32),
+                    tf.cast(batch["hints"], tf.float32),
+                    tf.cast(batch["speed"], tf.float32),
+                    tf.cast(batch["question_difficulty"], tf.float32) / diff_denom,
+                ],
+                axis=-1,
+            )
+            encoder_inputs = tf.concat([hidden_inputs, behavior_vector], axis=-1)
+            sequence_state = self.sequence_encoder(encoder_inputs, mask=mask, training=training)
+        else:
+            sequence_state = self.sequence_encoder(hidden_inputs, mask=mask, training=training)
         if self.fusion_mode == "late_residual":
             return self._compute_residual_logits(
                 batch=batch,
