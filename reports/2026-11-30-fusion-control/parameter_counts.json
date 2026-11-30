@@ -1,0 +1,47 @@
+{
+  "junyi_tensor_r8_s2025": {
+    "event": "parameter_count",
+    "parameters": 237936,
+    "trainable_parameters": 237936
+  },
+  "junyi_attention_r4_s2024": {
+    "event": "parameter_count",
+    "parameters": 216777,
+    "trainable_parameters": 216777
+  },
+  "junyi_attention_r4_s2025": {
+    "event": "parameter_count",
+    "parameters": 216777,
+    "trainable_parameters": 216777
+  },
+  "junyi_tensor_r8_s2024": {
+    "event": "parameter_count",
+    "parameters": 237936,
+    "trainable_parameters": 237936
+  },
+  "junyi_tensor_r8_s2026": {
+    "event": "parameter_count",
+    "parameters": 237936,
+    "trainable_parameters": 237936
+  },
+  "junyi_attention_r4_s2026": {
+    "event": "parameter_count",
+    "parameters": 216777,
+    "trainable_parameters": 216777
+  },
+  "junyi_tensor_r4_s2026": {
+    "event": "parameter_count",
+    "parameters": 225260,
+    "trainable_parameters": 225260
+  },
+  "junyi_tensor_r4_s2025": {
+    "event": "parameter_count",
+    "parameters": 225260,
+    "trainable_parameters": 225260
+  },
+  "junyi_tensor_r4_s2024": {
+    "event": "parameter_count",
+    "parameters": 225260,
+    "trainable_parameters": 225260
+  }
+}
