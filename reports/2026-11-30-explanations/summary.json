@@ -1,0 +1,227 @@
+[
+  {
+    "dataset": "as09",
+    "seed": 2024,
+    "n": 64,
+    "validation_auc": 0.785350080529557,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as09_transfer_state_add_s2024/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6321205496788025,
+      "hints": 1.0,
+      "speed": 0.48334643244743347,
+      "speed_relative_student": -0.019471751525998116,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.00033432355849072337,
+    "mean_absolute_group_attribution": [
+      0.006627474911510944,
+      0.14138254523277283,
+      0.08599134534597397
+    ],
+    "seconds": 16.783818006515503,
+    "mean_abs_logit_change_top1": 0.1765209138393402,
+    "mean_abs_logit_change_random1": 0.07663768529891968,
+    "top1_minus_random": 0.09988322854042053,
+    "mean_abs_16vs32_group_diff": 0.0002888122107833624
+  },
+  {
+    "dataset": "as09",
+    "seed": 2025,
+    "n": 64,
+    "validation_auc": 0.7858400374503709,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as09_transfer_state_add_s2025/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6321205496788025,
+      "hints": 1.0,
+      "speed": 0.48334643244743347,
+      "speed_relative_student": -0.019471751525998116,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.00023045293346513063,
+    "mean_absolute_group_attribution": [
+      0.023661740124225616,
+      0.12645721435546875,
+      0.07352562993764877
+    ],
+    "seconds": 12.334887504577637,
+    "mean_abs_logit_change_top1": 0.15094169974327087,
+    "mean_abs_logit_change_random1": 0.07320981472730637,
+    "top1_minus_random": 0.07773188501596451,
+    "mean_abs_16vs32_group_diff": 0.00022348052880261093
+  },
+  {
+    "dataset": "as09",
+    "seed": 2026,
+    "n": 64,
+    "validation_auc": 0.7838069082613812,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as09_transfer_state_add_s2026/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6321205496788025,
+      "hints": 1.0,
+      "speed": 0.48334643244743347,
+      "speed_relative_student": -0.019471751525998116,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.000463607138954103,
+    "mean_absolute_group_attribution": [
+      0.03681088611483574,
+      0.1113838329911232,
+      0.0687035322189331
+    ],
+    "seconds": 13.315596580505371,
+    "mean_abs_logit_change_top1": 0.14661794900894165,
+    "mean_abs_logit_change_random1": 0.07697537541389465,
+    "top1_minus_random": 0.069642573595047,
+    "mean_abs_16vs32_group_diff": 0.0002553563972469419
+  },
+  {
+    "dataset": "as12",
+    "seed": 2024,
+    "n": 64,
+    "validation_auc": 0.7905793046148821,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as12_transfer_state_gate_s2024/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 1.1516504287719727,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.000501041766256094,
+    "mean_absolute_group_attribution": [
+      0.021166350692510605,
+      0.0177336186170578,
+      0.05746854841709137
+    ],
+    "seconds": 16.63841462135315,
+    "mean_abs_logit_change_top1": 0.08081905543804169,
+    "mean_abs_logit_change_random1": 0.03805075213313103,
+    "top1_minus_random": 0.04276830330491066,
+    "mean_abs_16vs32_group_diff": 0.0003277903888374567
+  },
+  {
+    "dataset": "as12",
+    "seed": 2025,
+    "n": 64,
+    "validation_auc": 0.7913240715629999,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as12_transfer_state_gate_s2025/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 1.1516504287719727,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.0004216174129396677,
+    "mean_absolute_group_attribution": [
+      0.01442003808915615,
+      0.11488771438598633,
+      0.032897476106882095
+    ],
+    "seconds": 16.279391288757324,
+    "mean_abs_logit_change_top1": 0.11580685526132584,
+    "mean_abs_logit_change_random1": 0.052182216197252274,
+    "top1_minus_random": 0.06362463533878326,
+    "mean_abs_16vs32_group_diff": 0.00033769328729249537
+  },
+  {
+    "dataset": "as12",
+    "seed": 2026,
+    "n": 64,
+    "validation_auc": 0.7911382937306751,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/as12_transfer_state_gate_s2026/checkpoints/ckpt-3",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 1.1516504287719727,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.00020237697754055262,
+    "mean_absolute_group_attribution": [
+      0.02919647842645645,
+      0.06940466910600662,
+      0.02174944058060646
+    ],
+    "seconds": 16.45167899131775,
+    "mean_abs_logit_change_top1": 0.08250787854194641,
+    "mean_abs_logit_change_random1": 0.04814177751541138,
+    "top1_minus_random": 0.034366101026535034,
+    "mean_abs_16vs32_group_diff": 0.0001417848252458498
+  },
+  {
+    "dataset": "junyi",
+    "seed": 2024,
+    "n": 64,
+    "validation_auc": 0.7822878555956001,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/junyi_p3_lr0015_s2024/checkpoints/ckpt-24",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 2.140066146850586,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.00038953861803747714,
+    "mean_absolute_group_attribution": [
+      0.016832130029797554,
+      0.030099451541900635,
+      0.04450578615069389
+    ],
+    "seconds": 13.588290929794312,
+    "mean_abs_logit_change_top1": 0.06995771825313568,
+    "mean_abs_logit_change_random1": 0.030695801600813866,
+    "top1_minus_random": 0.039261914789676666,
+    "mean_abs_16vs32_group_diff": 0.00033601754694245756
+  },
+  {
+    "dataset": "junyi",
+    "seed": 2025,
+    "n": 64,
+    "validation_auc": 0.7817031039963279,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/junyi_p3_lr0015_s2025/checkpoints/ckpt-28",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 2.140066146850586,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.00045352953020483255,
+    "mean_absolute_group_attribution": [
+      0.015513311140239239,
+      0.021430939435958862,
+      0.08679383993148804
+    ],
+    "seconds": 13.011361360549927,
+    "mean_abs_logit_change_top1": 0.08725877106189728,
+    "mean_abs_logit_change_random1": 0.036834631115198135,
+    "top1_minus_random": 0.05042413994669914,
+    "mean_abs_16vs32_group_diff": 0.00035999223473481834
+  },
+  {
+    "dataset": "junyi",
+    "seed": 2026,
+    "n": 64,
+    "validation_auc": 0.7812375962882958,
+    "checkpoint_path": "/root/autodl-tmp/ahs-kt/experiments/ahs_improve_20261123/outputs/junyi_p3_lr0015_s2026/checkpoints/ckpt-24",
+    "baseline_values": {
+      "attempts": 0.6931471824645996,
+      "hints": 0.0,
+      "speed": 2.140066146850586,
+      "speed_relative_student": 0.0,
+      "speed_relative_question": 0.0
+    },
+    "mean_abs_completeness_error": 0.0005278947064653039,
+    "mean_absolute_group_attribution": [
+      0.05468286946415901,
+      0.012936645187437534,
+      0.05189015716314316
+    ],
+    "seconds": 12.955524444580078,
+    "mean_abs_logit_change_top1": 0.08538342267274857,
+    "mean_abs_logit_change_random1": 0.041559312492609024,
+    "top1_minus_random": 0.04382411018013954,
+    "mean_abs_16vs32_group_diff": 0.00024013676738832146
+  }
+]
