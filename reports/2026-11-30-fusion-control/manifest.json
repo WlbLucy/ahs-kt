@@ -1,0 +1,59 @@
+{
+  "protocol": "Junyi fixed AHS backbone; same input preprocessing/behavior tokens/clusters/state/optimizer/lr/dropout/data and seed list; only attention aggregation vs low-rank multiplicative fusion adapted from LBKT fusion equation; not a reproduction of full LBKT or its DBEQ; rank4/8 parameter counts reported; validation-only screening; test never loaded",
+  "jobs": [
+    {
+      "name": "junyi_attention_r4_s2024",
+      "mode": "attention",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_attention_r4_s2024.json"
+    },
+    {
+      "name": "junyi_tensor_r4_s2024",
+      "mode": "tensor",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r4_s2024.json"
+    },
+    {
+      "name": "junyi_tensor_r8_s2024",
+      "mode": "tensor",
+      "rank": 8,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r8_s2024.json"
+    },
+    {
+      "name": "junyi_attention_r4_s2025",
+      "mode": "attention",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_attention_r4_s2025.json"
+    },
+    {
+      "name": "junyi_tensor_r4_s2025",
+      "mode": "tensor",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r4_s2025.json"
+    },
+    {
+      "name": "junyi_tensor_r8_s2025",
+      "mode": "tensor",
+      "rank": 8,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r8_s2025.json"
+    },
+    {
+      "name": "junyi_attention_r4_s2026",
+      "mode": "attention",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_attention_r4_s2026.json"
+    },
+    {
+      "name": "junyi_tensor_r4_s2026",
+      "mode": "tensor",
+      "rank": 4,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r4_s2026.json"
+    },
+    {
+      "name": "junyi_tensor_r8_s2026",
+      "mode": "tensor",
+      "rank": 8,
+      "config": "/root/autodl-tmp/ahs-kt/experiments/fusion_control_20261130/configs/junyi_tensor_r8_s2026.json"
+    }
+  ]
+}
